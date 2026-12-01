@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natal (Não) Muito Black Mirror - Infográfico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&family=Creepster&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Cores base do protótipo + Natal Sombrio */
+            --bg-dark: #0a0510; /* Roxo quase preto */
+            --bg-card: #170b27;
+            --accent-purple: #6a5acd;
+            --accent-red: #a31a1a; /* Vermelho sangue */
+            --accent-red-bright: #ff2a2a;
+            --accent-green: #1e7a3a; /* Verde pinheiro escuro */
+            --accent-teal: #00ffa3; /* Verde neon */
+            --text-main: #f4f4f9;
+            --text-muted: #a3a3b8;
+            
+            --glass-bg: rgba(23, 11, 39, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glow-red: 0 0 20px rgba(255, 42, 42, 0.4);
+            --glow-green: 0 0 20px rgba(0, 255, 163, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(163, 26, 26, 0.15), transparent 30%),
+                radial-gradient(circle at 90% 80%, rgba(30, 122, 58, 0.15), transparent 30%);
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        /* Canvas para a neve */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        /* --- HEADER E NAVEGAÇÃO --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 5, 16, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 42, 42, 0.3);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.8);
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent-red-bright);
+            text-shadow: var(--glow-red);
+        }
+
+        /* Chapéu de natal no logo */
+        .logo i.fa-hat-santa {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-left: -5px;
+            transform: rotate(15deg);
+        }
+
+        nav {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.4rem;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background: var(--accent-red);
+            color: #fff;
+            box-shadow: var(--glow-red);
+            border: 1px solid var(--accent-red-bright);
+        }
+
+        /* --- LAYOUT GERAL --- */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 2rem 4rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        section {
+            scroll-margin-top: 100px;
+        }
+
+        /* --- HERO SECTION (Topo) --- */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            min-height: 50vh;
+            align-items: center;
+        }
+
+        .hero-image {
+            background: url('https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&q=80&w=800') center/cover;
+            border-radius: 24px;
+            height: 100%;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--accent-red);
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.8), 0 0 30px rgba(163, 26, 26, 0.3);
+            /* Filtro para deixar mais "dark" */
+            filter: contrast(1.2) saturate(0.8);
+        }
+
+        /* Efeito glitch/scanline na imagem */
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.05) 3px);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Gradiente natalino */
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10,5,16,1) 0%, transparent 60%),
+                        radial-gradient(circle at top right, rgba(255, 42, 42, 0.2), transparent 50%);
+        }
+
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-text h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4.5rem;
+            line-height: 1;
+            font-weight: 700;
+            color: var(--accent-red-bright);
+            text-shadow: 0 0 30px rgba(255, 42, 42, 0.5);
+            margin-bottom: 1rem;
+        }
+        
+        .hero-text h1 span {
+            color: var(--text-main);
+            font-size: 3.5rem;
+            display: block;
+            text-shadow: 0 0 20px rgba(0,255,163,0.3);
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            line-height: 1.6;
+            max-width: 90%;
+            border-left: 2px solid var(--accent-teal);
+            padding-left: 1rem;
+        }
+
+        /* --- SEÇÕES DE CONTEÚDO (Glassmorphism) --- */
+        .content-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        /* Linha decorativa lateral - Vermelha */
+        .content-section::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--accent-red), var(--accent-green));
+            border-radius: 4px;
+        }
+
+        /* Seção do Autor */
+        .author-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .author-info h2 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-red-bright);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .author-info h2 i {
+            color: var(--accent-green);
+        }
+
+        .author-info h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1rem;
+            color: var(--text-main);
+            background: rgba(0,0,0,0.3);
+            padding: 1rem;
+            border-radius: 12px;
+            border-left: 3px solid var(--accent-teal);
+            transition: transform 0.2s;
+        }
+
+        .info-list li:hover {
+            transform: translateX(5px);
+            background: rgba(0, 255, 163, 0.05);
+        }
+
+        .info-list li i {
+            color: var(--accent-teal);
+            font-size: 1.2rem;
+        }
+
+        .author-image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            border: 2px solid var(--accent-green);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 20px rgba(30, 122, 58, 0.3);
+        }
+
+        .author-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(80%) contrast(1.2);
+            transition: filter 0.5s, transform 0.5s;
+        }
+
+        .author-image-wrapper:hover img {
+            filter: grayscale(20%) contrast(1.1);
+            transform: scale(1.05);
+        }
+
+        /* Seção do Episódio (Fundo vermelho sombrio) */
+        .episode-section {
+            background: linear-gradient(145deg, #2e0707 0%, #140303 100%);
+            border: 1px solid rgba(255, 42, 42, 0.3);
+            border-radius: 32px;
+            padding: 4rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 50px rgba(163, 26, 26, 0.2);
+        }
+
+        /* Efeito de grade no fundo vermelho */
+        .episode-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .episode-section h2 {
+            color: var(--accent-teal);
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .episode-section h3 {
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--text-main);
+            text-shadow: var(--glow-red);
+        }
+
+        .diagram-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .diagram-node {
+            background: rgba(10, 5, 16, 0.8);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 1.5rem;
+            width: 220px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .diagram-node:hover {
+            transform: translateY(-5px);
+        }
+
+        .diagram-node h4 {
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .diagram-node p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .diagram-center {
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle, rgba(255, 42, 42, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px dashed var(--accent-red-bright);
+            position: relative;
+        }
+
+        .diagram-center i {
+            font-size: 3rem;
+            color: var(--accent-red-bright);
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% { opacity: 0.7; transform: scale(0.95); text-shadow: 0 0 10px var(--accent-red); }
+            50% { opacity: 1; transform: scale(1.05); text-shadow: 0 0 30px var(--accent-red-bright); }
+            100% { opacity: 0.7; transform: scale(0.95); text-shadow: 0 0 10px var(--accent-red); }
+        }
+
+        /* Seção Síntese */
+        .synthesis-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .synthesis-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-teal);
+            text-shadow: var(--glow-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .synthesis-text p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .synthesis-text strong {
+            color: var(--accent-red-bright);
+        }
+
+        .synthesis-image {
+            background: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800') center/cover;
+            border-radius: 24px;
+            height: 100%;
+            min-height: 350px;
+            border: 2px solid var(--accent-red);
+            box-shadow: inset 0 0 30px #000, 0 0 20px rgba(163, 26, 26, 0.4);
+            position: relative;
+            filter: contrast(1.2);
+        }
+
+        .synthesis-image::after {
+            content: '\f06e'; /* Ícone de olho */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 6rem;
+            color: rgba(255, 42, 42, 0.6);
+            text-shadow: 0 0 30px var(--accent-red-bright);
+            mix-blend-mode: overlay;
+        }
+
+        /* --- FAQ SECTION (Verde escuro) --- */
+        .faq-section {
+            background: #081a10; /* Verde quase preto */
+            border-radius: 32px;
+            padding: 3rem;
+            border: 1px solid rgba(0,255,163,0.2);
+            box-shadow: inset 0 0 50px rgba(0,255,163,0.05);
+        }
+
+        .faq-section h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .faq-section h2 i {
+            color: var(--accent-red-bright);
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .faq-item {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .faq-item:hover {
+            background: rgba(0, 255, 163, 0.05);
+            border-color: var(--accent-teal);
+            box-shadow: var(--glow-green);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--accent-teal);
+        }
+
+        .faq-question i {
+            transition: transform 0.3s;
+            color: var(--accent-red-bright);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, margin-top 0.4s ease;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 150px;
+            margin-top: 1rem;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* --- ANIMAÇÕES JS (Fade In) --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 900px) {
+            .hero, .author-grid, .synthesis-grid, .faq-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-text h1 { font-size: 3rem; }
+            .hero-text h1 span { font-size: 2.5rem; }
+            .hero-image { min-height: 250px; }
+            .content-section, .episode-section, .faq-section { padding: 2rem 1.5rem; }
+            nav { display: none; }
+            .diagram-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Efeito de Neve -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- HEADER / NAVEGAÇÃO -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-eye"></i>
+            <i class="fas fa-hat-santa"></i>
+            BlackMirror<span style="color: var(--accent-red-bright);">.natal</span>
+        </div>
+        <nav>
+            <a href="#inicio" class="active">Início</a>
+            <a href="#autor">Sobre o Autor</a>
+            <a href="#episodio">Episódio</a>
+            <a href="#sintese">Síntese</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="inicio" class="hero reveal">
+            <div class="hero-image"></div>
+            <div class="hero-text">
+                <h1>Natal (Não)<br><span>Muito Black Mirror</span></h1>
+                <p>Uma análise profunda sobre o episódio "Natal Branco" (White Christmas) e as implicações da tecnologia, vigilância e Internet das Coisas (IoT) na sociedade moderna.</p>
+            </div>
+        </section>
+
+        <!-- SOBRE O AUTOR -->
+        <section id="autor" class="content-section reveal">
+            <div class="author-grid">
+                <div class="author-info">
+                    <h2><i class="fas fa-snowflake"></i> Quem escreveu?</h2>
+                    <h3>André Lemos</h3>
+                    <ul class="info-list">
+                        <li>
+                            <i class="fas fa-map-pin"></i>
+                            <div>
+                                <strong>Origem</strong><br>
+                                <span style="color: var(--text-muted); font-size: 0.9rem;">Rio de Janeiro, 1952</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <strong>Formação e Profissão</strong><br>
+                                <span style="color: var(--text-muted); font-size: 0.9rem;">Engenheiro Mecânico (UFBA) e Professor Universitário</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-microscope"></i>
+                            <div>
+                                <strong>Áreas de Estudo</strong><br>
+                                <span style="color: var(--text-muted); font-size: 0.9rem;">Comunicação, Cibercultura, Cidades Inteligentes e Tecnologia Digital</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="author-image-wrapper">
+                    <img src="./image.png" alt="André Lemos">
+                </div>
+            </div>
+        </section>
+
+        <!-- EPISÓDIO / DIAGRAMA (Fundo vermelho) -->
+        <section id="episodio" class="episode-section reveal">
+            <h2><i class="fas fa-triangle-exclamation"></i> Análise do Episódio</h2>
+            <h3>Natal Branco (White Christmas)</h3>
+            
+            <div class="diagram-container">
+                <div class="diagram-node" style="border-color: var(--accent-purple); box-shadow: 0 0 15px rgba(106, 90, 205, 0.3);">
+                    <h4><i class="fas fa-eye" style="color: var(--accent-purple);"></i> Olho Z</h4>
+                    <p>Implante que transmite o que se vê e ouve em tempo real. Usado para coaching e punição (bloqueio de relações).</p>
+                </div>
+                
+                <div class="diagram-center">
+                    <i class="fas fa-microchip"></i>
+                </div>
+
+                <div class="diagram-node" style="border-color: var(--accent-teal); box-shadow: 0 0 15px rgba(0, 255, 163, 0.3);">
+                    <h4><i class="fas fa-cookie-bite" style="color: var(--accent-teal);"></i> Cookies</h4>
+                    <p>Cópias digitais da consciência. Usados para automatizar casas inteligentes e manipular desejos.</p>
+                </div>
+
+                <div class="diagram-node" style="border-color: #fff; box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);">
+                    <h4><i class="fas fa-wifi" style="color: #fff;"></i> IoT</h4>
+                    <p>Internet das Coisas. Na série, conecta objetos à mente/corpo. Na vida real, conecta objetos físicos à internet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SÍNTESE DO TRABALHO -->
+        <section id="sintese" class="content-section reveal">
+            <div class="synthesis-grid">
+                <div class="synthesis-text">
+                    <h2><i class="fas fa-skull"></i> Síntese da Análise</h2>
+                    <p>O livro <strong>"Isso (Não) É Muito Black Mirror"</strong> destaca que, embora o episódio traga questões atuais sobre IA e IoT, ele apresenta uma visão um pouco arcaica da tecnologia, representando a IA como uma cópia da consciência humana, quando na verdade os objetos inteligentes já agem de forma autônoma.</p>
+                    
+                    <p>Outra crítica central é a <strong>lógica punitiva nas relações sociais</strong>. A ficção mostra como é fácil bloquear alguém com quem não concordamos. O episódio reflete sobre como a tecnologia torna cada vez mais simples excluir e isolar outras pessoas.</p>
+                </div>
+                <div class="synthesis-image"></div>
+            </div>
+        </section>
+
+        <!-- FAQ (Dúvidas / Curiosidades) -->
+        <section id="faq" class="faq-section reveal">
+            <h2><i class="fas fa-gift"></i> FAQ & Curiosidades</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Sobre o que é o livro?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        O livro analisa as quatro primeiras temporadas da série Black Mirror, traçando paralelos entre a ficção e os desafios reais da tecnologia.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Qual a crítica do autor à série?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        André Lemos aponta que muitas vezes a série trata de forma arcaica os desafios tecnológicos, principalmente ao retratar a IA apenas como cópia da consciência humana.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Por que o nome "Black Mirror"?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Segundo o criador, o nome vem da ideia de olhar para o espelho de um dispositivo desligado (uma tela preta). É uma forma fria e perturbadora de se ver e refletir sobre nossa relação com as telas.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Qual a ligação com outros episódios?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        O episódio "Natal" forma uma tríade temática com "Volto Já" e "Urso Branco", focando em monitoramento, vigilância e punição social.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SCRIPTS -->
+    <script>
+        // 1. Animação de Scroll (Fade In)
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+
+        // 2. Lógica do FAQ (Acordeão)
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            item.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('active')) {
+                        other.classList.remove('active');
+                    }
+                });
+                item.classList.toggle('active');
+            });
+        });
+
+        // 3. Navegação Suave e Destaque do Menu Ativo
+        const navLinks = document.querySelectorAll('nav a');
+        const sections = document.querySelectorAll('section');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // 4. Efeito de Neve (Canvas)
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+
+        const flakes = [];
+        const maxFlakes = 100;
+
+        for (let i = 0; i < maxFlakes; i++) {
+            flakes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 2 + 0.5,
+                speed: Math.random() * 1 + 0.5,
+                wind: Math.random() * 0.5 - 0.25,
+                color: Math.random() > 0.8 ? 'rgba(255, 42, 42, 0.8)' : 'rgba(255, 255, 255, 0.8)' // Alguns flocos vermelhos
+            });
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            
+            flakes.forEach(flake => {
+                ctx.beginPath();
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                ctx.fillStyle = flake.color;
+                ctx.fill();
+
+                // Atualizar posição
+                flake.y += flake.speed;
+                flake.x += flake.wind;
+
+                // Resetar se sair da tela
+                if (flake.y > height) {
+                    flake.y = -10;
+                    flake.x = Math.random() * width;
+                }
+                if (flake.x > width) {
+                    flake.x = 0;
+                } else if (flake.x < 0) {
+                    flake.x = width;
+                }
+            });
+
+            requestAnimationFrame(drawSnow);
+        }
+
+        drawSnow();
+
+        window.addEventListener('resize', () => {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        });
+    </script>
+</body>
+</html>
